@@ -2,6 +2,73 @@
 
 {% block title %}Spendly — Track Every Rupee{% endblock %}
 
+{% block head %}
+<style>
+    .modal-overlay {
+        position: fixed;
+        inset: 0;
+        background: rgba(15, 15, 15, 0.75);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 2rem;
+        z-index: 1000;
+    }
+
+    .modal-overlay[hidden] { display: none; }
+
+    .modal {
+        position: relative;
+        width: 100%;
+        max-width: 800px;
+        background: var(--ink);
+        border-radius: var(--radius-md);
+        box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+    }
+
+    .modal-close {
+        position: absolute;
+        top: -2.5rem;
+        right: 0;
+        background: transparent;
+        border: none;
+        color: var(--paper);
+        font-size: 1.75rem;
+        line-height: 1;
+        cursor: pointer;
+        padding: 0.25rem 0.5rem;
+    }
+
+    .modal-video-wrap {
+        position: relative;
+        width: 100%;
+        aspect-ratio: 16 / 9;
+        border-radius: var(--radius-md);
+        overflow: hidden;
+    }
+
+    .modal-video-wrap iframe {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        border: none;
+    }
+
+    .sr-only {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+        border: 0;
+    }
+</style>
+{% endblock %}
+
 {% block content %}
 
 <section class="hero">
@@ -20,7 +87,7 @@
         </p>
         <div class="hero-actions">
             <a href="{{ url_for('register') }}" class="btn-primary">Create free account</a>
-            <a href="#features" class="btn-primary">See how it works</a>
+            <a href="#" id="how-it-works-btn" class="btn-primary">See how it works</a>
         </div>
     </div>
     <div class="hero-visual">
@@ -99,4 +166,52 @@
     </div>
 </section>
 
+<div class="modal-overlay" id="demo-modal-overlay" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="demo-modal-title">
+        <button type="button" class="modal-close" id="demo-modal-close" aria-label="Close video">&times;</button>
+        <span id="demo-modal-title" class="sr-only">Spendly demo video</span>
+        <div class="modal-video-wrap">
+            <iframe id="demo-modal-iframe" src="" title="Spendly demo video" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+        </div>
+    </div>
+</div>
+
+{% endblock %}
+
+{% block scripts %}
+<script>
+    (function () {
+        var DEMO_VIDEO_SRC = "https://www.youtube.com/embed/M7lc1UVf-VE?autoplay=1";
+
+        var openBtn = document.getElementById("how-it-works-btn");
+        var overlay = document.getElementById("demo-modal-overlay");
+        var closeBtn = document.getElementById("demo-modal-close");
+        var iframe = document.getElementById("demo-modal-iframe");
+
+        function openModal(e) {
+            e.preventDefault();
+            iframe.src = DEMO_VIDEO_SRC;
+            overlay.hidden = false;
+            document.body.style.overflow = "hidden";
+            closeBtn.focus();
+        }
+
+        function closeModal() {
+            overlay.hidden = true;
+            iframe.src = "";
+            document.body.style.overflow = "";
+        }
+
+        openBtn.addEventListener("click", openModal);
+        closeBtn.addEventListener("click", closeModal);
+
+        overlay.addEventListener("click", function (e) {
+            if (e.target === overlay) closeModal();
+        });
+
+        document.addEventListener("keydown", function (e) {
+            if (e.key === "Escape" && !overlay.hidden) closeModal();
+        });
+    })();
+</script>
 {% endblock %}
