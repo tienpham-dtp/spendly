@@ -62,7 +62,3 @@ Single-file Flask app (no blueprints); all routes in `app.py`. Templates extend 
 | `edit_expense(id)` | `/expenses/<int:id>/edit` | GET | Placeholder — returns `"Edit expense — coming in Step 8"` |
 | `delete_expense(id)` | `/expenses/<int:id>/delete` | GET | Placeholder — returns `"Delete expense — coming in Step 9"` |
 
-## Working conventions
-
-- Keep edits scoped to the named file(s) only when asked — page-specific styles/scripts have deliberately been kept inline in that page's `{% block head/scripts %}` rather than added to shared `style.css`/`base.html` (see `landing.html` above).
-- Use `url_for('<endpoint>')` for internal links, not hardcoded paths.
